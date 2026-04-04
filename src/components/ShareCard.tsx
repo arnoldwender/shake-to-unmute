@@ -144,7 +144,7 @@ export function ShareCard({ stats, achievements }: Props) {
           color: "#00ff4133",
           letterSpacing: "3px",
         }}>
-          BUILT BY WENDER MEDIA -- SHAKE TO UNMUTE v6.6.6
+          BUILT BY ARNOLD WENDER -- SHAKE TO UNMUTE v6.6.6
         </div>
       </div>
 
