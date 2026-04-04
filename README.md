@@ -2,7 +2,7 @@
 
 **Volume control that requires physical device shaking — the only honest volume slider.**
 
-Built by [Arnold Wender](https://github.com/arnoldwender)
+Built by [Arnold Wender](https://arnoldwender.com)
 
 [:rocket: Live Demo](https://shake-to-unmute.netlify.app)
 
