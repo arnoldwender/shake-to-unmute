@@ -67,6 +67,8 @@ export default function App() {
   const [shakeIntensity, setShakeIntensity] = useState(0);
   const [history, setHistory] = useState<string[]>([]);
   const [titleGlitch, setTitleGlitch] = useState("SHAKE TO UNMUTE");
+  /* Tracks previous accelerometer reading for delta calculation */
+  const [, setLastAccel] = useState({ x: 0, y: 0, z: 0 });
   const shakeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -138,8 +140,6 @@ export default function App() {
       return { x: x || 0, y: y || 0, z: z || 0 };
     });
   }
-
-  const [lastAccel, setLastAccel] = useState({ x: 0, y: 0, z: 0 });
 
   const volumeLabel = VOLUME_LABELS.reduce((acc, cur) => volume >= cur.v ? cur : acc, VOLUME_LABELS[0]);
 
