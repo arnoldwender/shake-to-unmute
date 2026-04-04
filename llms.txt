@@ -1,0 +1,21 @@
+# Shake to Unmute
+
+> Volume control that requires physical device shaking — the only honest volume slider.
+
+## Tech Stack
+- React 18, TypeScript, Vite, Tailwind CSS
+- Framer Motion, canvas-confetti, html2canvas, Lucide React, Web Audio API
+
+## Key Files
+- src/App.tsx — main application entry
+- src/components/ — UI components (volume display, challenges, leaderboard, achievements)
+- src/hooks/ — custom React hooks (shake detection, audio synthesis)
+- src/lib/ — audio engine, shake physics, scoring
+
+## Features
+- Device shake detection, desktop mouse-shake, Web Audio synthesis
+- Challenges, leaderboard, Calm Mode (does nothing), achievements, volume decay
+
+## URLs
+- Live: https://shake-to-unmute.netlify.app
+- Repo: https://github.com/arnoldwender/shake-to-unmute
