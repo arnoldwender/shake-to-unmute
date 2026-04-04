@@ -706,7 +706,7 @@ export default function App() {
               marginBottom: "0.5rem",
             }}
           >
-            WENDER MEDIA HAPTIC AUDIO SUITE
+            ARNOLD WENDER HAPTIC AUDIO SUITE
           </div>
           <motion.h1
             className={shaking ? "shaking" : ""}
@@ -1187,7 +1187,7 @@ export default function App() {
             WRISTS, OR NOISE COMPLAINTS
           </div>
           <div>
-            BUILT BY WENDER MEDIA -- WE COULD HAVE USED A SLIDER. WE CHOSE
+            BUILT BY ARNOLD WENDER -- WE COULD HAVE USED A SLIDER. WE CHOSE
             CHAOS.
           </div>
           <div style={{ color: "#ff000022", marginTop: "0.3rem" }}>
