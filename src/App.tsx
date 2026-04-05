@@ -5,7 +5,7 @@
  */
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import confetti from "canvas-confetti";
 import { VolumeBar } from "./components/VolumeBar";
 import { Leaderboard } from "./components/Leaderboard";
@@ -694,35 +694,32 @@ export default function App() {
         <MouseTrail trail={mouseShake.trail} intensity={mouseShake.intensity} />
       )}
 
-      {/* Easter egg overlay message */}
-      <AnimatePresence>
-        {easterEggMsg && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            style={{
-              position: "fixed",
-              top: "15%",
-              left: "50%",
-              transform: "translateX(-50%)",
-              zIndex: 10000,
-              background: "#000000ee",
-              border: "2px solid #ff0000",
-              padding: "1rem 2rem",
-              fontSize: "clamp(0.8rem, 3vw, 1.2rem)",
-              color: "#ff0000",
-              textAlign: "center",
-              letterSpacing: "3px",
-              textShadow: "0 0 20px #ff0000",
-              pointerEvents: "none",
-              whiteSpace: "nowrap",
-            }}
-          >
-            {easterEggMsg}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Easter egg overlay message — no AnimatePresence to prevent render blocking */}
+      {easterEggMsg && (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          style={{
+            position: "fixed",
+            top: "15%",
+            left: "50%",
+            transform: "translateX(-50%)",
+            zIndex: 10000,
+            background: "#000000ee",
+            border: "2px solid #ff0000",
+            padding: "1rem 2rem",
+            fontSize: "clamp(0.8rem, 3vw, 1.2rem)",
+            color: "#ff0000",
+            textAlign: "center",
+            letterSpacing: "3px",
+            textShadow: "0 0 20px #ff0000",
+            pointerEvents: "none",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {easterEggMsg}
+        </motion.div>
+      )}
 
       <div style={{ maxWidth: "600px", margin: "0 auto", padding: "2rem 1.5rem" }}>
         {/* ── Header ────────────────────────────────────── */}
@@ -1048,41 +1045,39 @@ export default function App() {
               ))}
             </div>
 
-            {/* Shake Log */}
-            <AnimatePresence>
-              {history.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  style={{ marginBottom: "1.5rem" }}
+            {/* Shake Log — no AnimatePresence to prevent render blocking */}
+            {history.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                style={{ marginBottom: "1.5rem" }}
+              >
+                <div
+                  style={{
+                    fontSize: "0.55rem",
+                    letterSpacing: "3px",
+                    color: "#00ff4155",
+                    marginBottom: "0.5rem",
+                  }}
                 >
-                  <div
+                  SHAKE LOG
+                </div>
+                {history.map((h, i) => (
+                  <motion.div
+                    key={`${i}-${h}`}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
                     style={{
-                      fontSize: "0.55rem",
-                      letterSpacing: "3px",
-                      color: "#00ff4155",
-                      marginBottom: "0.5rem",
+                      fontSize: "0.62rem",
+                      color: "#00ff4177",
+                      lineHeight: "1.8",
                     }}
                   >
-                    SHAKE LOG
-                  </div>
-                  {history.map((h, i) => (
-                    <motion.div
-                      key={`${i}-${h}`}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      style={{
-                        fontSize: "0.62rem",
-                        color: "#00ff4177",
-                        lineHeight: "1.8",
-                      }}
-                    >
-                      {">"} {h}
-                    </motion.div>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
+                    {">"} {h}
+                  </motion.div>
+                ))}
+              </motion.div>
+            )}
 
             {/* Decay Warning */}
             {volume > 0 && !shaking && (
@@ -1363,57 +1358,52 @@ export default function App() {
 
             {/* ── Tab Content ───────────────────────────── */}
             <div style={{ marginBottom: "1.5rem" }}>
-              <AnimatePresence mode="wait">
-                {activeTab === "main" && (
-                  <motion.div
-                    key="main"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                  >
-                    <Achievements
-                      achievements={appData.achievements}
-                      recentUnlock={recentUnlock}
-                    />
-                  </motion.div>
-                )}
-                {activeTab === "scores" && (
-                  <motion.div
-                    key="scores"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                  >
-                    <Leaderboard stats={appData.stats} />
-                  </motion.div>
-                )}
-                {activeTab === "challenges" && (
-                  <motion.div
-                    key="challenges"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                  >
-                    <Challenges
-                      challenges={appData.challenges}
-                      onActivate={activateChallenge}
-                    />
-                  </motion.div>
-                )}
-                {activeTab === "share" && (
-                  <motion.div
-                    key="share"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                  >
-                    <ShareCard
-                      stats={appData.stats}
-                      achievements={appData.achievements}
-                    />
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Tab content — no AnimatePresence to prevent black screen on tab transitions */}
+              {activeTab === "main" && (
+                <motion.div
+                  key="main"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                >
+                  <Achievements
+                    achievements={appData.achievements}
+                    recentUnlock={recentUnlock}
+                  />
+                </motion.div>
+              )}
+              {activeTab === "scores" && (
+                <motion.div
+                  key="scores"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                >
+                  <Leaderboard stats={appData.stats} />
+                </motion.div>
+              )}
+              {activeTab === "challenges" && (
+                <motion.div
+                  key="challenges"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                >
+                  <Challenges
+                    challenges={appData.challenges}
+                    onActivate={activateChallenge}
+                  />
+                </motion.div>
+              )}
+              {activeTab === "share" && (
+                <motion.div
+                  key="share"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                >
+                  <ShareCard
+                    stats={appData.stats}
+                    achievements={appData.achievements}
+                  />
+                </motion.div>
+              )}
             </div>
           </div>
         )}
