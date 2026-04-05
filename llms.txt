@@ -9,12 +9,19 @@
 ## Key Files
 - src/App.tsx — main application entry
 - src/components/ — UI components (volume display, challenges, leaderboard, achievements)
+- src/components/AudioMixer.tsx — DAW-style audio mixer UI
+- src/components/ShakeWrapped.tsx — Spotify Wrapped session stats
+- src/components/SessionStats.tsx — Session statistics display
 - src/hooks/ — custom React hooks (shake detection, audio synthesis)
 - src/lib/ — audio engine, shake physics, scoring
 
 ## Features
 - Device shake detection, desktop mouse-shake, Web Audio synthesis
 - Challenges, leaderboard, Calm Mode (does nothing), achievements, volume decay
+- DAW Audio Mixer UI
+- Spotify Wrapped Session Stats
+- Fake Changelog
+- Pro Tier ($69.420/mo in Shake-Coin)
 
 ## URLs
 - Live: https://shake-to-unmute.netlify.app

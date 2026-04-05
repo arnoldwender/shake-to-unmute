@@ -19,6 +19,10 @@ Built by [Arnold Wender](https://arnoldwender.com)
 - Unlockable achievements for shaking milestones
 - Confetti explosions when you finally reach full volume
 - Volume decays over time — keep shaking or lose it all
+- DAW Audio Mixer UI — a full digital audio workstation mixer for controlling your shake-powered audio
+- Spotify Wrapped Session Stats — end-of-session stats showing your shaking patterns, peak volume, and more
+- Fake Changelog — version history of increasingly absurd audio engineering updates
+- Pro Tier ($69.420/mo in Shake-Coin) — premium features payable only in fictional cryptocurrency
 
 ## Tech Stack
 
