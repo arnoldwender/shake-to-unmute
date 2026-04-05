@@ -14,6 +14,8 @@ import { Challenges } from "./components/Challenges";
 import { CalmMode } from "./components/CalmMode";
 import { ShareCard } from "./components/ShareCard";
 import { MouseTrail } from "./components/MouseTrail";
+import { AudioMixer } from "./components/AudioMixer";
+import { SessionStats } from "./components/SessionStats";
 import { useMouseShake } from "./hooks/useMouseShake";
 import { initAudio, updateAudio, muteAudio } from "./lib/audio";
 import {
@@ -22,6 +24,40 @@ import {
   type AppData,
   type Achievement,
 } from "./lib/storage";
+
+/* ── Fake Changelog Entries ─────────────────────────────── */
+
+const CHANGELOG_ENTRIES = [
+  { version: "6.6.7", date: "2026-04-05", entries: [
+    "Added OSHA compliance warnings for excessive shaking",
+    "Volume no longer resets when answering a phone call (finally)",
+    "Fixed bug where phone entered orbit at 100% volume",
+    "Added seismograph integration for California users",
+  ]},
+  { version: "6.6.6", date: "2026-03-28", entries: [
+    "Introduced professional mixing console (you're welcome)",
+    "Session Wrapped stats now track calories (spoiler: it's 3)",
+    "Added desktop mouse-shake fallback for office workers",
+    "Removed slider. Sliders are for cowards.",
+  ]},
+  { version: "6.5.0", date: "2026-03-15", entries: [
+    "Shake algorithm now 40% more judgmental",
+    "Added neighbor notification system at 80% volume",
+    "Fixed accelerometer reading that counted sneezes as shakes",
+    "Legal disclaimer updated per wrist injury lawsuits",
+  ]},
+];
+
+/* ── Pro Tier Features ──────────────────────────────────── */
+
+const PRO_FEATURES = [
+  { name: "MIDI Shake Controller Support", desc: "Connect your professional shake controller via MIDI. Supports up to 16 channels of simultaneous shaking." },
+  { name: "7.1 Surround Shaking", desc: "Directional shake detection maps to 7.1 surround channels. Shake left for left speaker. Physics." },
+  { name: "AI Shake Prediction", desc: "Machine learning predicts your next shake 0.3ms before it happens. Volume adjusts preemptively." },
+  { name: "Haptic Feedback Pro", desc: "Your phone shakes back. An endless feedback loop of mutual shaking respect." },
+  { name: "Cloud Shake Sync", desc: "Sync your shake sessions across devices. Start shaking on phone, continue on tablet, finish on fridge." },
+  { name: "Shake-to-MIDI Export", desc: "Export your shake patterns as MIDI files. Your flailing is now a drum track." },
+];
 
 /* ── Constants ───────────────────────────────────────────── */
 
@@ -1067,6 +1103,219 @@ export default function App() {
             {/* ── Calm Mode ─────────────────────────────── */}
             <div style={{ marginBottom: "1.5rem" }}>
               <CalmMode />
+            </div>
+
+            {/* ── Audio Mixer — DAW-style mixing console ── */}
+            <div style={{ marginBottom: "1.5rem" }}>
+              <AudioMixer
+                shakeIntensity={shakeIntensity}
+                volume={volume}
+                isShaking={shaking}
+              />
+            </div>
+
+            {/* ── Session Wrapped Stats ─────────────────── */}
+            <div style={{ marginBottom: "1.5rem" }}>
+              <SessionStats
+                sessionShakes={shakeCount}
+                peakIntensity={appData.stats.peakIntensity}
+                isShaking={shaking}
+              />
+            </div>
+
+            {/* ── Fake Changelog ────────────────────────── */}
+            <div style={{ marginBottom: "1.5rem" }}>
+              <div style={{
+                fontSize: "0.58rem",
+                letterSpacing: "3px",
+                color: "#00ff4155",
+                marginBottom: "0.8rem",
+                display: "flex",
+                alignItems: "center",
+                gap: "0.5rem",
+              }}>
+                <span>CHANGELOG</span>
+                <div style={{ flex: 1, height: "1px", background: "#00ff4122" }} />
+              </div>
+
+              <div style={{
+                background: "#0a0a0a",
+                border: "1px solid #ffffff0a",
+                borderRadius: "2px",
+                padding: "0.75rem",
+              }}>
+                {CHANGELOG_ENTRIES.map((release) => (
+                  <div key={release.version} style={{ marginBottom: "0.75rem" }}>
+                    {/* Version header */}
+                    <div style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      marginBottom: "0.4rem",
+                    }}>
+                      <span style={{
+                        fontSize: "0.5rem",
+                        color: "#00ff41",
+                        letterSpacing: "2px",
+                        fontFamily: "monospace",
+                      }}>
+                        v{release.version}
+                      </span>
+                      <span style={{
+                        fontSize: "0.38rem",
+                        color: "#ffffff22",
+                        letterSpacing: "1px",
+                      }}>
+                        {release.date}
+                      </span>
+                    </div>
+                    {/* Entries */}
+                    {release.entries.map((entry, j) => (
+                      <div key={j} style={{
+                        fontSize: "0.42rem",
+                        color: "#ffffff44",
+                        lineHeight: "1.8",
+                        paddingLeft: "0.5rem",
+                        borderLeft: "1px solid #00ff4115",
+                        marginBottom: "2px",
+                      }}>
+                        {entry}
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* ── Pro Tier Upsell — Studio Edition ──────── */}
+            <div style={{ marginBottom: "1.5rem" }}>
+              <div style={{
+                fontSize: "0.58rem",
+                letterSpacing: "3px",
+                color: "#ff990055",
+                marginBottom: "0.8rem",
+                display: "flex",
+                alignItems: "center",
+                gap: "0.5rem",
+              }}>
+                <span>STUDIO EDITION</span>
+                <div style={{ flex: 1, height: "1px", background: "#ff990022" }} />
+                <span style={{
+                  fontSize: "0.38rem",
+                  background: "#ff990022",
+                  color: "#ff9900",
+                  padding: "2px 6px",
+                  borderRadius: "1px",
+                  letterSpacing: "2px",
+                }}>PRO</span>
+              </div>
+
+              <div style={{
+                background: "linear-gradient(135deg, #0d0d0d 0%, #0a0800 50%, #0d0d0d 100%)",
+                border: "1px solid #ff990015",
+                borderRadius: "4px",
+                padding: "0.75rem",
+              }}>
+                {/* Pro tier header */}
+                <div style={{
+                  textAlign: "center",
+                  marginBottom: "0.75rem",
+                  paddingBottom: "0.6rem",
+                  borderBottom: "1px solid #ff990012",
+                }}>
+                  <div style={{
+                    fontSize: "0.7rem",
+                    color: "#ff9900",
+                    letterSpacing: "3px",
+                    marginBottom: "0.3rem",
+                    textShadow: "0 0 10px #ff990033",
+                  }}>
+                    SHAKE TO UNMUTE: STUDIO EDITION
+                  </div>
+                  <div style={{
+                    fontSize: "0.42rem",
+                    color: "#ff990044",
+                    letterSpacing: "1px",
+                  }}>
+                    For professionals who demand more from their shaking experience
+                  </div>
+                </div>
+
+                {/* Feature grid */}
+                <div style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  gap: "6px",
+                  marginBottom: "0.75rem",
+                }}>
+                  {PRO_FEATURES.map((feat) => (
+                    <div key={feat.name} style={{
+                      background: "#ffffff04",
+                      border: "1px solid #ff990008",
+                      borderRadius: "2px",
+                      padding: "0.5rem",
+                    }}>
+                      <div style={{
+                        fontSize: "0.4rem",
+                        color: "#ff990088",
+                        letterSpacing: "1px",
+                        marginBottom: "0.2rem",
+                      }}>
+                        {feat.name}
+                      </div>
+                      <div style={{
+                        fontSize: "0.35rem",
+                        color: "#ffffff33",
+                        lineHeight: "1.5",
+                      }}>
+                        {feat.desc}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Fake pricing */}
+                <div style={{
+                  textAlign: "center",
+                  padding: "0.5rem",
+                  border: "1px solid #ff990018",
+                  borderRadius: "2px",
+                  background: "#ff990008",
+                }}>
+                  <div style={{
+                    fontSize: "1rem",
+                    color: "#ff9900",
+                    fontFamily: "monospace",
+                    marginBottom: "0.2rem",
+                  }}>
+                    $69.420<span style={{ fontSize: "0.45rem", color: "#ff990066" }}>/mo</span>
+                  </div>
+                  <div style={{
+                    fontSize: "0.38rem",
+                    color: "#ff990044",
+                    letterSpacing: "1px",
+                    marginBottom: "0.4rem",
+                  }}>
+                    BILLED ANNUALLY IN SHAKE-COIN (NOT A REAL CURRENCY)
+                  </div>
+                  <button
+                    onClick={() => alert("Nice try. The free version already does nothing — imagine what the paid version doesn't do.")}
+                    style={{
+                      background: "transparent",
+                      border: "1px solid #ff990044",
+                      color: "#ff9900",
+                      fontFamily: "monospace",
+                      fontSize: "0.5rem",
+                      padding: "0.4rem 1.5rem",
+                      cursor: "pointer",
+                      letterSpacing: "3px",
+                      transition: "all 0.2s",
+                    }}
+                  >
+                    UPGRADE NOW
+                  </button>
+                </div>
+              </div>
             </div>
 
             {/* ── Tab Navigation ────────────────────────── */}
