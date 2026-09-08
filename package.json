@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
+    "browserslist": "^4.28.9",
     "canvas-confetti": "^1.9.4",
     "framer-motion": "^12.38.0",
     "html2canvas": "^1.4.1",
