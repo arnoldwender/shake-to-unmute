@@ -34,7 +34,7 @@ function classifyShakeRate(rate: number): string {
   return "TECTONIC SHIFT (structural damage imminent)";
 }
 
-export function Oscilloscope({ shakeIntensity, isShaking, volume }: Props) {
+export function Oscilloscope({ shakeIntensity, isShaking }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   /* Ring buffer for waveform history — stores last N samples per axis */
   const historyRef = useRef<{ x: number[]; y: number[]; z: number[] }>({
