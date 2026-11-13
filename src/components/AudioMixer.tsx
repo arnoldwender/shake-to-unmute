@@ -6,7 +6,6 @@
  */
 
 import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
 
 /* Channel strip definitions — each has a humorous audio context */
 const CHANNELS = [
@@ -145,14 +144,15 @@ function Fader({ level, color }: { level: number; color: string }) {
   );
 }
 
-export function AudioMixer({ shakeIntensity, volume, isShaking }: Props) {
+export function AudioMixer({ shakeIntensity, isShaking }: Props) {
   /* Per-channel simulated levels derived from shake intensity + randomness */
   const [channelLevels, setChannelLevels] = useState([0, 0, 0, 0]);
   const [peaks, setPeaks] = useState([0, 0, 0, 0]);
   const peakDecayRef = useRef([0, 0, 0, 0]);
   const [compPreset, setCompPreset] = useState(0);
   const [limiterOn, setLimiterOn] = useState(true);
-  const [masterGain, setMasterGain] = useState(75);
+  /* Master gain is display-only for now: nothing changes it after mount. */
+  const [masterGain] = useState(75);
 
   /* Map shake intensity to channel-specific levels with unique response curves */
   useEffect(() => {
