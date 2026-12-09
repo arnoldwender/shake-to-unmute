@@ -36,14 +36,14 @@ export function Leaderboard({ stats }: Props) {
       <div style={{
         fontSize: "0.58rem",
         letterSpacing: "3px",
-        color: "#00ff4155",
+        color: "#24cc52",
         marginBottom: "0.6rem",
         display: "flex",
         alignItems: "center",
         gap: "0.5rem",
       }}>
         <span>HIGH SCORES</span>
-        <div style={{ flex: 1, height: "1px", background: "#00ff4122" }} />
+        <div style={{ flex: 1, height: "1px", background: "#00ff4133" }} />
       </div>
 
       <div style={{
@@ -66,7 +66,7 @@ export function Leaderboard({ stats }: Props) {
             <div style={{
               fontSize: "0.5rem",
               letterSpacing: "2px",
-              color: "#00ff4155",
+              color: "#24cc52",
               marginBottom: "0.15rem",
             }}>
               {entry.icon} {entry.label}

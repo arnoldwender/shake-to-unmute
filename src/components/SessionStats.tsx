@@ -93,16 +93,16 @@ export function SessionStats({ sessionShakes, peakIntensity, isShaking }: Props)
       <div style={{
         fontSize: "0.58rem",
         letterSpacing: "3px",
-        color: "#00ff4155",
+        color: "#24cc52",
         marginBottom: "0.8rem",
         display: "flex",
         alignItems: "center",
         gap: "0.5rem",
       }}>
         <span>SESSION WRAPPED</span>
-        <div style={{ flex: 1, height: "1px", background: "#00ff4122" }} />
+        <div style={{ flex: 1, height: "1px", background: "#00ff4133" }} />
         <span style={{
-          color: isShaking ? "#ff990088" : "#00ff4133",
+          color: isShaking ? "#ffaa33" : "#24cc52",
           transition: "color 0.2s",
         }}>
           LIVE
@@ -133,7 +133,7 @@ export function SessionStats({ sessionShakes, peakIntensity, isShaking }: Props)
             {/* Stat label */}
             <div style={{
               fontSize: "0.38rem",
-              color: "#ffffff33",
+              color: "#9ca3af",
               letterSpacing: "2px",
               marginBottom: "0.3rem",
             }}>
@@ -163,7 +163,7 @@ export function SessionStats({ sessionShakes, peakIntensity, isShaking }: Props)
             {/* Sub-label / description */}
             <div style={{
               fontSize: stat.isPattern ? "0.55rem" : "0.38rem",
-              color: stat.isPattern ? stat.color : "#ffffff44",
+              color: stat.isPattern ? stat.color : "#9ca3af",
               letterSpacing: stat.isPattern ? "2px" : "1px",
               lineHeight: "1.4",
               ...(stat.isPattern ? {

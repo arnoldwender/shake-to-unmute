@@ -21,25 +21,30 @@ export function Challenges({ challenges, onActivate }: Props) {
       <div style={{
         fontSize: "0.58rem",
         letterSpacing: "3px",
-        color: "#00ff4155",
+        color: "#24cc52",
         marginBottom: "0.6rem",
         display: "flex",
         alignItems: "center",
         gap: "0.5rem",
       }}>
         <span>CHALLENGES</span>
-        <div style={{ flex: 1, height: "1px", background: "#00ff4122" }} />
+        <div style={{ flex: 1, height: "1px", background: "#00ff4133" }} />
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
         {challenges.map((challenge) => (
-          <motion.div
+          <motion.button
+            type="button"
             key={challenge.id}
             layout
+            disabled={challenge.completed}
             style={{
-              border: `1px solid ${challenge.active ? "#00ff4144" : challenge.completed ? "#00ff4122" : "#ffffff0a"}`,
+              width: "100%",
+              textAlign: "left",
+              fontFamily: "monospace",
+              border: `1px solid ${challenge.active ? "#00ff4166" : challenge.completed ? "#00ff4144" : "#24cc5244"}`,
               padding: "0.6rem 0.75rem",
-              background: challenge.active ? "#00ff4110" : challenge.completed ? "#00ff4108" : "#ffffff04",
+              background: challenge.active ? "#00ff4114" : challenge.completed ? "#00ff410c" : "#0a0a0a",
               cursor: challenge.completed ? "default" : "pointer",
               position: "relative",
               overflow: "hidden",
@@ -74,7 +79,7 @@ export function Challenges({ challenges, onActivate }: Props) {
               }}>
                 <div style={{
                   fontSize: "0.7rem",
-                  color: challenge.completed ? "#00ff4188" : challenge.active ? "#00ff41" : "#ffffff66",
+                  color: challenge.completed ? "#38d968" : challenge.active ? "#00ff41" : "#d4d4d8",
                   letterSpacing: "1px",
                 }}>
                   {challenge.completed ? "✓ " : challenge.active ? "► " : ""}{challenge.name}
@@ -91,7 +96,7 @@ export function Challenges({ challenges, onActivate }: Props) {
                 {challenge.completed && (
                   <div style={{
                     fontSize: "0.5rem",
-                    color: "#00ff4155",
+                    color: "#24cc52",
                     letterSpacing: "1px",
                   }}>
                     COMPLETED
@@ -100,14 +105,14 @@ export function Challenges({ challenges, onActivate }: Props) {
               </div>
               <div style={{
                 fontSize: "0.55rem",
-                color: challenge.active ? "#00ff4177" : "#ffffff33",
+                color: challenge.active ? "#38d968" : "#9ca3af",
               }}>
                 {challenge.description}
               </div>
               {!challenge.completed && !challenge.active && (
                 <div style={{
                   fontSize: "0.48rem",
-                  color: "#ffffff22",
+                  color: "#9ca3af",
                   marginTop: "0.2rem",
                   letterSpacing: "2px",
                 }}>
@@ -115,7 +120,7 @@ export function Challenges({ challenges, onActivate }: Props) {
                 </div>
               )}
             </div>
-          </motion.div>
+          </motion.button>
         ))}
       </div>
     </motion.div>

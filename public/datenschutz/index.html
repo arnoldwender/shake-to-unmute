@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Datenschutz – Shake to Unmute</title>
+    <meta name="description" content="Datenschutzerklärung für Shake to Unmute: Hosting bei Netlify, Systemschriften, Bewegungssensoren nur lokal, keine Cookies, kein Tracking." />
+    <link rel="canonical" href="https://shake-to-unmute.netlify.app/datenschutz/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      /* Static legal page: no JS, no external requests. Design tokens only. */
+      :root {
+        --color-bg: #000000;
+        --color-surface: #0a2e16;
+        --color-text: #e6ffe9;
+        --color-accent: #00ff41;
+        --space-2: 0.5rem;
+        --space-3: 1rem;
+        --space-4: 1.5rem;
+        --space-6: 3rem;
+        --space-inline: clamp(0.875rem, 4vw, 1.5rem);
+        --space-block: clamp(1.5rem, 5vw, 3rem);
+        --text-base: 1rem;
+        --text-lg: clamp(1.05rem, 4.2vw, 1.25rem);
+        --text-xl: clamp(1.2rem, 5vw, 1.75rem);
+        --max-w-prose: 46rem;
+        --size-touch: 44px;
+        --border-thin: 1px;
+        --border-focus: 2px;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { max-width: 100%; overflow-x: clip; }
+      body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-mono); font-size: var(--text-base); line-height: 1.7; }
+      main { max-width: var(--max-w-prose); margin: 0 auto; padding: var(--space-block) var(--space-inline); overflow-wrap: anywhere; word-break: break-word; }
+      h1 { color: var(--color-accent); font-size: var(--text-xl); font-weight: 500; margin: 0 0 var(--space-4); line-height: 1.25; overflow-wrap: anywhere; }
+      h2 { color: var(--color-accent); font-size: var(--text-lg); font-weight: 500; margin: var(--space-6) 0 var(--space-2); line-height: 1.3; overflow-wrap: anywhere; }
+      p, address, ul { margin: 0 0 var(--space-3); font-style: normal; }
+      code { color: var(--color-accent); }
+      a { color: var(--color-accent); text-underline-offset: 0.2em; }
+      a:hover { text-decoration-thickness: var(--border-focus); }
+      a:focus-visible { outline: var(--border-focus) solid var(--color-accent); outline-offset: var(--border-focus); }
+      .back, footer nav { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+      .back { margin-bottom: var(--space-4); }
+      .back a, footer a { display: inline-flex; align-items: center; padding: var(--space-2) 0; min-height: var(--size-touch); }
+      footer { border-top: var(--border-thin) solid var(--color-surface); margin-top: var(--space-6); padding-top: var(--space-3); }
+    </style>
+  </head>
+  <body>
+    <main id="main-content">
+      <nav class="back" aria-label="Zurück"><a href="/">← Zurück zur App</a></nav>
+      <h1>Datenschutzerklärung</h1>
+      <p>Stand: 9. Dezember 2026</p>
+
+      <h2>1. Verantwortlicher</h2>
+      <address>
+        Arnold Wender · Werbeagentur Wender Media<br />
+        Franckestraße 3a, 06110 Halle (Saale), Deutschland<br />
+        E-Mail: <a href="mailto:info@wendermedia.com">info@wendermedia.com</a> · Telefon: 0345-6867-6857
+      </address>
+
+      <h2>2. Hosting und Content Delivery (Netlify)</h2>
+      <p>Diese Website wird bei Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA gehostet. Beim Aufruf der Seiten erfasst Netlify technische Zugriffsdaten in Server-Logfiles, darunter Ihre IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene URL/Datei, HTTP-Statuscode, übertragene Datenmenge, Referrer-URL sowie Browser- und Betriebssystemangaben. Diese Daten sind für die Auslieferung und den sicheren Betrieb der Website erforderlich.</p>
+      <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an sicherer, stabiler Bereitstellung und Abwehr von Angriffen). Die Server-Zugriffsprotokolle werden bei Netlify in der Regel bis zu 30 Tage gespeichert. Netlify ist nach dem EU-US Data Privacy Framework zertifiziert; die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO) sowie Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO). Details: <a href="https://www.netlify.com/privacy/" rel="noopener noreferrer">Datenschutzerklärung von Netlify</a>.</p>
+
+      <h2>3. Kontaktaufnahme per E-Mail (Google Workspace)</h2>
+      <p>Wenn Sie uns per E-Mail an <a href="mailto:info@wendermedia.com">info@wendermedia.com</a> kontaktieren, werden Ihre Angaben über unseren E-Mail-Dienstleister Google Workspace verarbeitet (Google Cloud EMEA Limited, Velasco, Clanwilliam Place, Dublin 2, Irland bzw. Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA).</p>
+      <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche/vertragliche Kommunikation) bzw. Art. 6 Abs. 1 lit. f DSGVO (Bearbeitung allgemeiner Anfragen). Google ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO) und bindet Standardvertragsklauseln ein. Technische Verbindungs- und Sicherheitsprotokolle unterliegen dem Cloud Data Processing Addendum (Speicherdauer in der Regel bis zu 180 Tage); Ihre E-Mail-Korrespondenz wird gelöscht, sobald sie für den jeweiligen Zweck nicht mehr erforderlich ist und keine gesetzlichen Aufbewahrungspflichten (6 bzw. 10 Jahre nach § 257 HGB, § 147 AO) entgegenstehen.</p>
+
+      <h2>4. Schriftarten</h2>
+      <p>Die App verwendet ausschließlich Schriften, die auf Ihrem Gerät installiert sind. Es werden keine Schriften von Google Fonts oder anderen externen Servern geladen.</p>
+
+      <h2>5. Bewegungssensoren und Speicherung im Browser (localStorage)</h2>
+      <p>Die Auswertung von Gerätebewegungen (<code>DeviceMotionEvent</code>) oder Mausbewegungen sowie die Audiosynthese finden ausschließlich lokal in Ihrem Browser statt. Es werden keine Sensor- oder Audiodaten an uns oder Dritte übertragen.</p>
+      <p>Erst wenn Sie aktiv mit der App interagieren (z. B. nach Freigabe der Eingabe bzw. beim Schütteln oder Aktivieren einer Challenge), speichert die App Ihren Spielstand unter dem Schlüssel <code>shake-to-unmute-data</code> im <code>localStorage</code> Ihres Browsers (Statistiken, Achievements, Challenges). Diese Daten verlassen Ihr Gerät nicht, dienen allein der von Ihnen genutzten Funktion (§ 25 Abs. 2 Nr. 2 TDDDG) und können jederzeit über die Browser-Einstellungen („Websitedaten löschen“) entfernt werden.</p>
+
+      <h2>6. Keine Cookies, kein Tracking</h2>
+      <p>Diese Website setzt keine Cookies, verwendet keine Analyse- oder Tracking-Dienste, bindet keine Inhalte Dritter ein und enthält keine Formulare.</p>
+
+      <h2>7. Ihre Rechte</h2>
+      <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen eine Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21). Wenden Sie sich dazu an <a href="mailto:info@wendermedia.com">info@wendermedia.com</a>.</p>
+      <p>Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO). Für uns zuständig ist: Landesbeauftragte für den Datenschutz Sachsen-Anhalt, Otto-von-Guericke-Straße 34a, 39104 Magdeburg.</p>
+
+      <h2 lang="en">Privacy notice (English summary)</h2>
+      <p lang="en">Hosted by Netlify, Inc. (101 2nd Street, San Francisco, CA 94105, USA; server logs up to ~30 days, Art. 6(1)(f) GDPR, EU-US DPF). Email inquiries go via Google Workspace (Art. 6(1)(b)/(f) GDPR, EU-US DPF). Only system fonts are used. Motion/audio processing runs solely in your browser. <code>localStorage['shake-to-unmute-data']</code> is written only after active interaction (§ 25(2)(2) TDDDG) and never transmitted. No cookies, no analytics, no tracking. Controller: Arnold Wender, Franckestraße 3a, 06110 Halle (Saale), Germany, info@wendermedia.com.</p>
+
+      <footer>
+        <nav aria-label="Rechtliches">
+          <a href="/impressum/">Impressum</a>
+          <a href="/">Zur App</a>
+        </nav>
+      </footer>
+    </main>
+  </body>
+</html>
