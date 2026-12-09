@@ -32,7 +32,6 @@ Built by [Arnold Wender](https://arnoldwender.com)
 - **Framer Motion** — shake animations and transitions
 - **canvas-confetti** — celebration effects
 - **html2canvas** — achievement card export
-- **Lucide React** — icon set
 - **Web Audio API** — real-time audio synthesis
 
 ## Getting Started
@@ -56,6 +55,14 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 ```bash
 npm run build
 npm run preview
+```
+
+## Verification
+
+```bash
+npm run typecheck
+npm run lint
+npm test
 ```
 
 ## Contributing
