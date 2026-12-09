@@ -10,9 +10,9 @@ import { useState, useEffect, useRef } from "react";
 /* Channel strip definitions — each has a humorous audio context */
 const CHANNELS = [
   { id: "gentle", name: "GENTLE NUDGE", sub: "(whisper)", color: "#00ff41" },
-  { id: "vigorous", name: "VIGOROUS SHAKE", sub: "(concert)", color: "#ff9900" },
-  { id: "desperate", name: "DESPERATE FLAILING", sub: "(speaker damage)", color: "#ff0000" },
-  { id: "dropped", name: "PHONE DROPPED", sub: "(hardware error)", color: "#ff00ff" },
+  { id: "vigorous", name: "VIGOROUS SHAKE", sub: "(concert)", color: "#ffaa33" },
+  { id: "desperate", name: "DESPERATE FLAILING", sub: "(speaker damage)", color: "#ff7a7a" },
+  { id: "dropped", name: "PHONE DROPPED", sub: "(hardware error)", color: "#e879f9" },
 ];
 
 /* Fake compressor presets for the Master Bus */
@@ -89,7 +89,7 @@ function Knob({ label, value, color = "#00ff4188" }: { label: string; value: num
           transition: "transform 0.15s ease-out",
         }} />
       </div>
-      <span style={{ fontSize: "0.4rem", color: "#ffffff44", letterSpacing: "1px" }}>{label}</span>
+      <span style={{ fontSize: "0.4rem", color: "#9ca3af", letterSpacing: "1px" }}>{label}</span>
     </div>
   );
 }
@@ -199,15 +199,15 @@ export function AudioMixer({ shakeIntensity, isShaking }: Props) {
       <div style={{
         fontSize: "0.58rem",
         letterSpacing: "3px",
-        color: "#00ff4155",
+        color: "#24cc52",
         marginBottom: "0.8rem",
         display: "flex",
         alignItems: "center",
         gap: "0.5rem",
       }}>
         <span>MIXING CONSOLE</span>
-        <div style={{ flex: 1, height: "1px", background: "#00ff4122" }} />
-        <span style={{ color: isShaking ? "#ff990088" : "#00ff4133", transition: "color 0.2s" }}>
+        <div style={{ flex: 1, height: "1px", background: "#00ff4133" }} />
+        <span style={{ color: isShaking ? "#ffaa33" : "#24cc52", transition: "color 0.2s" }}>
           {isShaking ? "SIGNAL" : "NO INPUT"}
         </span>
       </div>
@@ -244,12 +244,12 @@ export function AudioMixer({ shakeIntensity, isShaking }: Props) {
                 opacity: 0.9,
               }}>
                 {ch.name}
-                <div style={{ fontSize: "0.32rem", color: "#ffffff33" }}>{ch.sub}</div>
+                <div style={{ fontSize: "0.32rem", color: "#9ca3af" }}>{ch.sub}</div>
               </div>
 
               {/* Knobs row: Pan + Gain */}
               <div style={{ display: "flex", gap: "6px" }}>
-                <Knob label="PAN" value={50 + (Math.sin(Date.now() / 1000 + i) * channelLevels[i] * 0.3)} color={ch.color} />
+                <Knob label="PAN" value={50 + (Math.sin(i + channelLevels[i] * 0.05) * channelLevels[i] * 0.3)} color={ch.color} />
                 <Knob label="GAIN" value={channelLevels[i]} color={ch.color} />
               </div>
 
@@ -265,7 +265,7 @@ export function AudioMixer({ shakeIntensity, isShaking }: Props) {
                   fontSize: "0.35rem",
                   padding: "1px 4px",
                   background: channelLevels[i] > 10 ? "#00ff4122" : "#ffffff08",
-                  color: channelLevels[i] > 10 ? "#00ff41" : "#ffffff33",
+                  color: channelLevels[i] > 10 ? "#00ff41" : "#9ca3af",
                   borderRadius: "1px",
                   letterSpacing: "1px",
                 }}>S</div>
@@ -273,7 +273,7 @@ export function AudioMixer({ shakeIntensity, isShaking }: Props) {
                   fontSize: "0.35rem",
                   padding: "1px 4px",
                   background: "#ffffff08",
-                  color: "#ff000066",
+                  color: "#ff7a7a",
                   borderRadius: "1px",
                   letterSpacing: "1px",
                 }}>M</div>
@@ -292,7 +292,7 @@ export function AudioMixer({ shakeIntensity, isShaking }: Props) {
           <div style={{
             fontSize: "0.42rem",
             letterSpacing: "3px",
-            color: "#ff990066",
+            color: "#ffaa33",
             marginBottom: "0.5rem",
             textAlign: "center",
           }}>
@@ -304,22 +304,23 @@ export function AudioMixer({ shakeIntensity, isShaking }: Props) {
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
               <div style={{
                 fontSize: "0.35rem",
-                color: "#ffffff33",
+                color: "#9ca3af",
                 letterSpacing: "1px",
                 marginBottom: "2px",
               }}>COMPRESSOR</div>
               <div style={{ display: "flex", gap: "6px" }}>
-                <Knob label="THRESH" value={65} color="#ff990088" />
-                <Knob label="RATIO" value={40} color="#ff990088" />
-                <Knob label="ATTACK" value={30} color="#ff990088" />
-                <Knob label="RELEASE" value={55} color="#ff990088" />
+                <Knob label="THRESH" value={65} color="#ffaa33" />
+                <Knob label="RATIO" value={40} color="#ffaa33" />
+                <Knob label="ATTACK" value={30} color="#ffaa33" />
+                <Knob label="RELEASE" value={55} color="#ffaa33" />
               </div>
               <button
+                type="button"
                 onClick={() => setCompPreset((p) => (p + 1) % COMPRESSOR_PRESETS.length)}
                 style={{
                   background: "#ffffff08",
-                  border: "1px solid #ffffff10",
-                  color: "#ff990066",
+                  border: "1px solid #ffffff22",
+                  color: "#ffaa33",
                   fontFamily: "monospace",
                   fontSize: "0.35rem",
                   padding: "2px 8px",
@@ -334,43 +335,47 @@ export function AudioMixer({ shakeIntensity, isShaking }: Props) {
 
             {/* Master VU meters (L/R) */}
             <div style={{ display: "flex", gap: "3px", alignItems: "flex-end" }}>
-              <VUMeter level={masterLevel + (Math.random() - 0.5) * 5} color="#ff9900" peak={masterPeak} />
-              <VUMeter level={masterLevel + (Math.random() - 0.5) * 5} color="#ff9900" peak={masterPeak} />
+              <VUMeter level={masterLevel} color="#ff9900" peak={masterPeak} />
+              <VUMeter level={Math.max(0, masterLevel - 1.5)} color="#ff9900" peak={masterPeak} />
             </div>
 
             {/* Limiter + Master Gain */}
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
               <div style={{
                 fontSize: "0.35rem",
-                color: "#ffffff33",
+                color: "#9ca3af",
                 letterSpacing: "1px",
                 marginBottom: "2px",
               }}>LIMITER</div>
-              <div
+              <button
+                type="button"
+                aria-pressed={limiterOn}
                 onClick={() => setLimiterOn(!limiterOn)}
                 style={{
-                  width: "32px",
-                  height: "14px",
+                  minWidth: "36px",
+                  minHeight: "20px",
                   background: limiterOn ? "#ff000044" : "#ffffff08",
                   borderRadius: "2px",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   cursor: "pointer",
-                  border: `1px solid ${limiterOn ? "#ff000033" : "#ffffff0a"}`,
+                  border: `1px solid ${limiterOn ? "#ff7a7a" : "#9ca3af"}`,
+                  padding: "1px 6px",
+                  fontFamily: "monospace",
                 }}
               >
                 <span style={{
                   fontSize: "0.3rem",
-                  color: limiterOn ? "#ff0000" : "#ffffff33",
+                  color: limiterOn ? "#ff8585" : "#9ca3af",
                   letterSpacing: "1px",
                 }}>{limiterOn ? "ON" : "OFF"}</span>
-              </div>
-              <Knob label="MASTER" value={masterGain} color="#ff990088" />
+              </button>
+              <Knob label="MASTER" value={masterGain} color="#ffaa33" />
               {/* Gain reduction meter */}
               <div style={{
                 fontSize: "0.32rem",
-                color: masterLevel > 80 ? "#ff0000" : "#ffffff22",
+                color: masterLevel > 80 ? "#ff7a7a" : "#9ca3af",
                 letterSpacing: "1px",
                 transition: "color 0.1s",
               }}>

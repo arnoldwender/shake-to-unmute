@@ -1,9 +1,10 @@
 /**
  * localStorage wrapper for leaderboard, achievements, and stats persistence.
- * All data keyed under "shake-to-unmute" namespace.
+ * Strictly read-only on load: data is written only after explicit user interaction.
  */
 
-const STORAGE_KEY = "shake-to-unmute-data";
+export const STORAGE_KEY = "shake-to-unmute-data";
+const DEFAULT_DEVICES_SHAKEN = 42069;
 
 export interface Achievement {
   id: string;
@@ -33,7 +34,6 @@ export interface ShakeStats {
   maxVolume: number;
   longestStreakMs: number;
   sessionsPlayed: number;
-  /* Global counter simulation — persisted locally, incremented on load */
   globalDevicesShaken: number;
 }
 
@@ -43,7 +43,6 @@ export interface AppData {
   challenges: Challenge[];
 }
 
-/* Default achievement definitions */
 export const ACHIEVEMENT_DEFS: Omit<Achievement, "unlockedAt">[] = [
   { id: "first-shake", name: "First Shake", description: "Shake your device for the first time", icon: "👶" },
   { id: "arm-day", name: "Arm Day", description: "Reach 100 total shakes", icon: "💪" },
@@ -57,7 +56,6 @@ export const ACHIEVEMENT_DEFS: Omit<Achievement, "unlockedAt">[] = [
   { id: "five-k", name: "5K Shaker", description: "Reach 5000 total shakes", icon: "🏅" },
 ];
 
-/* Default challenge definitions */
 export const CHALLENGE_DEFS: Omit<Challenge, "active" | "progress" | "completed" | "completedAt">[] = [
   { id: "hold-50", name: "Steady Hand", description: "Hold at 50% (+-5) for 10 seconds" },
   { id: "speed-max", name: "Speed Demon", description: "Reach max volume in under 5 seconds" },
@@ -65,7 +63,11 @@ export const CHALLENGE_DEFS: Omit<Challenge, "active" | "progress" | "completed"
   { id: "yo-yo", name: "Yo-Yo Master", description: "Go from 0 to 100 and back to 0 in 20 seconds" },
 ];
 
-function getDefaultData(): AppData {
+function safeNum(val: unknown, fallback = 0): number {
+  return typeof val === "number" && Number.isFinite(val) && val >= 0 ? val : fallback;
+}
+
+export function getDefaultData(): AppData {
   return {
     stats: {
       totalShakes: 0,
@@ -73,7 +75,7 @@ function getDefaultData(): AppData {
       maxVolume: 0,
       longestStreakMs: 0,
       sessionsPlayed: 0,
-      globalDevicesShaken: 42069 + Math.floor(Math.random() * 10000),
+      globalDevicesShaken: DEFAULT_DEVICES_SHAKEN,
     },
     achievements: ACHIEVEMENT_DEFS.map((a) => ({ ...a, unlockedAt: null })),
     challenges: CHALLENGE_DEFS.map((c) => ({
@@ -86,50 +88,97 @@ function getDefaultData(): AppData {
   };
 }
 
-export function loadData(): AppData {
+export function normalizeAppData(rawInput: unknown): AppData {
+  const defaults = getDefaultData();
+  if (!rawInput || typeof rawInput !== "object" || Array.isArray(rawInput)) {
+    return defaults;
+  }
+
+  const candidate = rawInput as Record<string, unknown>;
+  const rawStats =
+    candidate.stats && typeof candidate.stats === "object" && !Array.isArray(candidate.stats)
+      ? (candidate.stats as Record<string, unknown>)
+      : {};
+
+  const rawAchievements = Array.isArray(candidate.achievements) ? candidate.achievements : [];
+  const rawChallenges = Array.isArray(candidate.challenges) ? candidate.challenges : [];
+
+  const achievements: Achievement[] = ACHIEVEMENT_DEFS.map((def) => {
+    const match = rawAchievements.find(
+      (item): item is Record<string, unknown> =>
+        Boolean(item) && typeof item === "object" && (item as Record<string, unknown>).id === def.id
+    );
+    const unlockedAt =
+      match && typeof match.unlockedAt === "number" && Number.isFinite(match.unlockedAt)
+        ? match.unlockedAt
+        : null;
+    return { ...def, unlockedAt };
+  });
+
+  const challenges: Challenge[] = CHALLENGE_DEFS.map((def) => {
+    const match = rawChallenges.find(
+      (item): item is Record<string, unknown> =>
+        Boolean(item) && typeof item === "object" && (item as Record<string, unknown>).id === def.id
+    );
+    const completedAt =
+      match && typeof match.completedAt === "number" && Number.isFinite(match.completedAt)
+        ? match.completedAt
+        : null;
+    return {
+      ...def,
+      active: Boolean(match?.active),
+      progress: safeNum(match?.progress, 0),
+      completed: Boolean(match?.completed),
+      completedAt,
+    };
+  });
+
+  return {
+    stats: {
+      totalShakes: safeNum(rawStats.totalShakes, 0),
+      peakIntensity: safeNum(rawStats.peakIntensity, 0),
+      maxVolume: safeNum(rawStats.maxVolume, 0),
+      longestStreakMs: safeNum(rawStats.longestStreakMs, 0),
+      sessionsPlayed: safeNum(rawStats.sessionsPlayed, 0),
+      globalDevicesShaken: safeNum(rawStats.globalDevicesShaken, DEFAULT_DEVICES_SHAKEN),
+    },
+    achievements,
+    challenges,
+  };
+}
+
+/**
+ * Pure read-only load: NEVER writes to localStorage on initial page load.
+ */
+export function loadData(storage: Pick<Storage, "getItem"> | undefined = typeof localStorage !== "undefined" ? localStorage : undefined): AppData {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = storage?.getItem(STORAGE_KEY);
     if (!raw) {
-      const data = getDefaultData();
-      /* Count this as a new session */
-      data.stats.sessionsPlayed = 1;
-      saveData(data);
-      return data;
+      return getDefaultData();
     }
-    const parsed: AppData = JSON.parse(raw);
-
-    /* Ensure new achievements/challenges are added on schema updates */
-    for (const def of ACHIEVEMENT_DEFS) {
-      if (!parsed.achievements.find((a) => a.id === def.id)) {
-        parsed.achievements.push({ ...def, unlockedAt: null });
-      }
-    }
-    for (const def of CHALLENGE_DEFS) {
-      if (!parsed.challenges.find((c) => c.id === def.id)) {
-        parsed.challenges.push({
-          ...def,
-          active: false,
-          progress: 0,
-          completed: false,
-          completedAt: null,
-        });
-      }
-    }
-
-    /* Increment session count */
-    parsed.stats.sessionsPlayed = (parsed.stats.sessionsPlayed || 0) + 1;
-    /* Simulate global counter growth */
-    parsed.stats.globalDevicesShaken = (parsed.stats.globalDevicesShaken || 42069) + Math.floor(Math.random() * 50) + 1;
-    saveData(parsed);
-    return parsed;
+    return normalizeAppData(JSON.parse(raw));
   } catch {
     return getDefaultData();
   }
 }
 
-export function saveData(data: AppData) {
+export function withSessionStarted(data: AppData): AppData {
+  return {
+    ...data,
+    stats: {
+      ...data.stats,
+      sessionsPlayed: data.stats.sessionsPlayed + 1,
+      globalDevicesShaken: data.stats.globalDevicesShaken + 1,
+    },
+  };
+}
+
+export function saveData(
+  data: AppData,
+  storage: Pick<Storage, "setItem"> | undefined = typeof localStorage !== "undefined" ? localStorage : undefined
+) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    storage?.setItem(STORAGE_KEY, JSON.stringify(data));
   } catch {
     /* Storage full or unavailable — silently fail */
   }

@@ -1,3 +1,122 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --color-bg: #000000;
+  --color-surface: #0a0a0a;
+  --color-green: #00ff41;
+  --color-green-muted: #24cc52;
+  --color-amber: #ffaa33;
+  --color-red: #ff7a7a;
+  --color-gray: #9ca3af;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --size-touch: 44px;
+  --border-thin: 1px;
+  --border-focus: 2px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-green);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10001;
+  background: var(--color-bg);
+  color: var(--color-green);
+  border: var(--border-focus) solid var(--color-green);
+  padding: var(--space-2) var(--space-4);
+  font-family: monospace;
+  min-height: var(--size-touch);
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  left: var(--space-2);
+  top: var(--space-2);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes scandown {
+  0% { top: -5%; }
+  100% { top: 105%; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes flashBg {
+  0% { background: #00ff41; }
+  50% { background: #ff0000; }
+  100% { background: #000000; }
+}
+
+.shaking {
+  animation: shake 0.08s infinite;
+}
+
+.pulsing {
+  animation: pulse 0.5s infinite;
+}
+
+.flash-screen {
+  animation: flashBg 0.6s ease-out;
+}
+
+.scanline-bar {
+  animation: scandown 7s linear infinite;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .scanline-bar,
+  .flash-screen {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], a {
+    border: var(--border-thin) solid ButtonText;
+  }
+}
