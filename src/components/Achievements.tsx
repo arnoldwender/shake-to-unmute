@@ -57,7 +57,7 @@ export function Achievements({ achievements, recentUnlock }: Props) {
             }}>
               {recentUnlock.name}
             </div>
-            <div style={{ fontSize: "0.6rem", color: "#00ff4188" }}>
+            <div style={{ fontSize: "0.6rem", color: "#38d968" }}>
               {recentUnlock.description}
             </div>
           </motion.div>
@@ -67,14 +67,14 @@ export function Achievements({ achievements, recentUnlock }: Props) {
       <div style={{
         fontSize: "0.58rem",
         letterSpacing: "3px",
-        color: "#00ff4155",
+        color: "#24cc52",
         marginBottom: "0.6rem",
         display: "flex",
         alignItems: "center",
         gap: "0.5rem",
       }}>
         <span>ACHIEVEMENTS ({unlocked.length}/{achievements.length})</span>
-        <div style={{ flex: 1, height: "1px", background: "#00ff4122" }} />
+        <div style={{ flex: 1, height: "1px", background: "#00ff4133" }} />
       </div>
 
       <div style={{
@@ -106,7 +106,7 @@ export function Achievements({ achievements, recentUnlock }: Props) {
             </div>
             <div style={{
               fontSize: "0.48rem",
-              color: "#00ff4166",
+              color: "#24cc52",
               marginTop: "0.1rem",
             }}>
               {a.description}
@@ -119,11 +119,10 @@ export function Achievements({ achievements, recentUnlock }: Props) {
           <div
             key={a.id}
             style={{
-              border: "1px solid #ffffff0a",
+              border: "1px solid #ffffff1a",
               padding: "0.5rem",
-              background: "#ffffff04",
+              background: "#0a0a0a",
               textAlign: "center",
-              opacity: 0.4,
             }}
           >
             <div style={{ fontSize: "1.3rem", filter: "grayscale(1)" }}>
@@ -131,7 +130,7 @@ export function Achievements({ achievements, recentUnlock }: Props) {
             </div>
             <div style={{
               fontSize: "0.58rem",
-              color: "#ffffff44",
+              color: "#d4d4d8",
               letterSpacing: "1px",
               marginTop: "0.2rem",
             }}>
@@ -139,7 +138,7 @@ export function Achievements({ achievements, recentUnlock }: Props) {
             </div>
             <div style={{
               fontSize: "0.48rem",
-              color: "#ffffff22",
+              color: "#9ca3af",
               marginTop: "0.1rem",
             }}>
               {a.description}

@@ -3,12 +3,19 @@
  * Clicking it shows a snarky toast message.
  */
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function CalmMode() {
   const [toggled, setToggled] = useState(false);
   const [showToast, setShowToast] = useState(false);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   /* Snarky messages that rotate on each click */
   const messages = [
@@ -25,38 +32,43 @@ export function CalmMode() {
   const [msgIndex, setMsgIndex] = useState(0);
 
   function handleToggle() {
-    setToggled(!toggled);
+    setToggled((prev) => !prev);
     setMsgIndex((prev) => (prev + 1) % messages.length);
     setShowToast(true);
-    setTimeout(() => setShowToast(false), 2500);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setShowToast(false), 2500);
   }
 
   return (
     <div style={{ position: "relative" }}>
-      <div
+      <button
+        type="button"
         onClick={handleToggle}
+        aria-pressed={toggled}
         style={{
+          width: "100%",
+          textAlign: "left",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          border: "1px solid #00ff4118",
+          border: "1px solid #00ff4144",
           padding: "0.6rem 0.75rem",
           cursor: "pointer",
-          background: "#00ff4106",
-          userSelect: "none",
+          background: "#00ff4108",
+          fontFamily: "monospace",
         }}
       >
         <div>
           <div style={{
             fontSize: "0.65rem",
-            color: "#00ff4188",
+            color: "#38d968",
             letterSpacing: "1px",
           }}>
             Enable Calm Mode
           </div>
           <div style={{
             fontSize: "0.48rem",
-            color: "#00ff4144",
+            color: "#24cc52",
             marginTop: "0.1rem",
           }}>
             Reduce shake requirements
@@ -68,7 +80,7 @@ export function CalmMode() {
           width: "36px",
           height: "18px",
           borderRadius: "9px",
-          background: toggled ? "#00ff4133" : "#ffffff11",
+          background: toggled ? "#00ff4133" : "#ffffff18",
           position: "relative",
           transition: "background 0.3s",
         }}>
@@ -79,19 +91,21 @@ export function CalmMode() {
               width: "18px",
               height: "18px",
               borderRadius: "50%",
-              background: toggled ? "#00ff41" : "#ffffff44",
+              background: toggled ? "#00ff41" : "#9ca3af",
               position: "absolute",
               top: 0,
               left: 0,
             }}
           />
         </div>
-      </div>
+      </button>
 
       {/* Toast notification */}
       <AnimatePresence>
         {showToast && (
           <motion.div
+            role="status"
+            aria-live="polite"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
@@ -101,10 +115,10 @@ export function CalmMode() {
               right: 0,
               top: "calc(100% + 0.5rem)",
               background: "#1a1a1a",
-              border: "1px solid #ff990044",
+              border: "1px solid #ffaa33",
               padding: "0.5rem 0.75rem",
               fontSize: "0.6rem",
-              color: "#ff9900",
+              color: "#ffaa33",
               textAlign: "center",
               letterSpacing: "1px",
               zIndex: 100,

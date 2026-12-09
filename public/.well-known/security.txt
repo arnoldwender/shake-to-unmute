@@ -1,0 +1,4 @@
+Contact: mailto:info@wendermedia.com
+Expires: 2027-12-09T00:00:00.000Z
+Preferred-Languages: de, en, es
+Canonical: https://shake-to-unmute.netlify.app/.well-known/security.txt
