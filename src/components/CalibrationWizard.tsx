@@ -77,7 +77,7 @@ function ProgressRing({ progress, size = 80, color = "#00ff41" }: { progress: nu
   const offset = circumference - (progress / 100) * circumference;
 
   return (
-    <svg width={size} height={size} style={{ transform: "rotate(-90deg)" }}>
+    <svg width={size} height={size} style={{ transform: "rotate(-90deg)" }} aria-hidden="true">
       {/* Background ring */}
       <circle
         cx={size / 2}
@@ -184,7 +184,7 @@ export function CalibrationWizard({ shakeIntensity, isShaking, onClose }: Props)
     const pathD = `M ${points.join(" L ")}`;
 
     return (
-      <svg width={W} height={H} style={{ display: "block", margin: "0 auto" }}>
+      <svg width={W} height={H} style={{ display: "block", margin: "0 auto" }} aria-hidden="true">
         {/* Grid */}
         {[-6, -3, 0, 3, 6].map((db) => (
           <g key={db}>

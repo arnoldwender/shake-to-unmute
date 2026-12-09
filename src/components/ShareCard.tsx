@@ -1,10 +1,9 @@
 /**
  * Share Card — generates a "My Shake Stats" image card.
- * Uses html2canvas to capture a styled div as a shareable image.
+ * Uses html2canvas dynamically on click to keep initial bundle small.
  */
 
 import { useRef, useState } from "react";
-import html2canvas from "html2canvas";
 import type { ShakeStats, Achievement } from "../lib/storage";
 
 interface Props {
@@ -31,6 +30,7 @@ export function ShareCard({ stats, achievements }: Props) {
     setGenerating(true);
 
     try {
+      const { default: html2canvas } = await import("html2canvas");
       const canvas = await html2canvas(cardRef.current, {
         backgroundColor: "#000000",
         scale: 2,
@@ -70,7 +70,7 @@ export function ShareCard({ stats, achievements }: Props) {
         ref={cardRef}
         style={{
           background: "#000",
-          border: "1px solid #00ff4133",
+          border: "1px solid #00ff4144",
           padding: "1.2rem",
           fontFamily: "monospace",
           color: "#00ff41",
@@ -80,7 +80,7 @@ export function ShareCard({ stats, achievements }: Props) {
           textAlign: "center",
           fontSize: "0.55rem",
           letterSpacing: "4px",
-          color: "#00ff4155",
+          color: "#24cc52",
           marginBottom: "0.6rem",
         }}>
           SHAKE TO UNMUTE -- MY STATS
@@ -96,7 +96,7 @@ export function ShareCard({ stats, achievements }: Props) {
             <div style={{ fontSize: "1.5rem", fontWeight: "bold" }}>
               {stats.totalShakes.toLocaleString()}
             </div>
-            <div style={{ fontSize: "0.5rem", color: "#00ff4177", letterSpacing: "2px" }}>
+            <div style={{ fontSize: "0.5rem", color: "#38d968", letterSpacing: "2px" }}>
               TOTAL SHAKES
             </div>
           </div>
@@ -104,7 +104,7 @@ export function ShareCard({ stats, achievements }: Props) {
             <div style={{ fontSize: "1.5rem", fontWeight: "bold" }}>
               {Math.round(stats.maxVolume)}%
             </div>
-            <div style={{ fontSize: "0.5rem", color: "#00ff4177", letterSpacing: "2px" }}>
+            <div style={{ fontSize: "0.5rem", color: "#38d968", letterSpacing: "2px" }}>
               MAX VOLUME
             </div>
           </div>
@@ -112,7 +112,7 @@ export function ShareCard({ stats, achievements }: Props) {
             <div style={{ fontSize: "1.5rem", fontWeight: "bold" }}>
               {formatDuration(stats.longestStreakMs)}
             </div>
-            <div style={{ fontSize: "0.5rem", color: "#00ff4177", letterSpacing: "2px" }}>
+            <div style={{ fontSize: "0.5rem", color: "#38d968", letterSpacing: "2px" }}>
               LONGEST STREAK
             </div>
           </div>
@@ -120,7 +120,7 @@ export function ShareCard({ stats, achievements }: Props) {
             <div style={{ fontSize: "1.5rem", fontWeight: "bold" }}>
               {unlockedCount}/{achievements.length}
             </div>
-            <div style={{ fontSize: "0.5rem", color: "#00ff4177", letterSpacing: "2px" }}>
+            <div style={{ fontSize: "0.5rem", color: "#38d968", letterSpacing: "2px" }}>
               ACHIEVEMENTS
             </div>
           </div>
@@ -141,7 +141,7 @@ export function ShareCard({ stats, achievements }: Props) {
         <div style={{
           textAlign: "center",
           fontSize: "0.45rem",
-          color: "#00ff4133",
+          color: "#24cc52",
           letterSpacing: "3px",
         }}>
           BUILT BY ARNOLD WENDER -- SHAKE TO UNMUTE v6.6.6
@@ -150,23 +150,23 @@ export function ShareCard({ stats, achievements }: Props) {
 
       {/* Share button */}
       <button
+        type="button"
         onClick={handleShare}
         disabled={generating}
         style={{
           width: "100%",
           marginTop: "0.5rem",
           background: "transparent",
-          border: "1px solid #00ff4133",
-          color: "#00ff4188",
+          border: "1px solid #00ff4155",
+          color: "#38d968",
           fontFamily: "monospace",
           fontSize: "0.65rem",
-          padding: "0.5rem",
-          cursor: generating ? "wait" : "pointer",
-          letterSpacing: "3px",
-          transition: "all 0.2s",
+          padding: "0.6rem",
+          cursor: "pointer",
+          letterSpacing: "2px",
         }}
       >
-        {generating ? "GENERATING..." : "SHARE MY STATS"}
+        {generating ? "CAPTURING STATS..." : "DOWNLOAD / SHARE STATS CARD"}
       </button>
     </div>
   );
