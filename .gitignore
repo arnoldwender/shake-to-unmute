@@ -25,6 +25,7 @@ dist-ssr
 !.env.example
 
 # Local God-Audit & architecture audit deliverables
+.remember/
 docs/*-AUDIT-*.md
 docs/ARCHITECTURE-2*.md
 docs/god-audit/
