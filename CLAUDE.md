@@ -2,7 +2,8 @@
 
 ## Project
 
-- Humour web app by Arnold Wender (React 18 + Vite + Tailwind + Framer Motion).
+- Humour web app by Arnold Wender (React 18 + Vite + Tailwind + Framer Motion). Public repository; the licence in
+  `LICENSE` is deliberate.
 - Live: <https://shake-to-unmute.netlify.app>. The Netlify site builds from `main` on GitHub (`npm run build` ->
   `dist/`): a merge deploys. Static files (`impressum`, `datenschutz`, `llms.txt`, `_headers`, `robots.txt`,
   `sitemap.xml`, `.well-known/security.txt`) live in `public/`; Vite copies only that directory into `dist/`.
